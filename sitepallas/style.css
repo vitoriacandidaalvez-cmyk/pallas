@@ -1,0 +1,498 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+:root {
+    --petroleo: #16383a;
+    --petroleo-profundo: #0d292b;
+    --terracota: #a9553f;
+    --terracota-claro: #c9775e;
+    --areia: #eee4d5;
+    --creme: #f8f3eb;
+    --branco: #fffdf9;
+    --grafite: #282522;
+    --dourado: #b6975a;
+
+    --fonte-titulo: Georgia, "Times New Roman", serif;
+    --fonte-texto: Arial, Helvetica, sans-serif;
+
+    --largura-container: 1200px;
+    --sombra: 0 20px 50px rgba(13, 41, 43, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--creme);
+    color: var(--grafite);
+    font-family: var(--fonte-texto);
+    line-height: 1.6;
+}
+
+body.menu-aberto {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(90%, var(--largura-container));
+    margin-inline: auto;
+}
+
+/* =========================================
+   TIPOGRAFIA
+========================================= */
+
+h1,
+h2,
+h3 {
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+h1 {
+    max-width: 850px;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+}
+
+h3 {
+    font-size: 1.6rem;
+}
+
+p {
+    max-width: 680px;
+}
+
+.destaque {
+    margin-bottom: 20px;
+    color: var(--terracota-claro);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16rem;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cabecalho {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    width: 100%;
+    border-bottom: 1px solid rgba(238, 228, 213, 0.12);
+    background-color: rgba(13, 41, 43, 0.94);
+    color: var(--branco);
+    backdrop-filter: blur(12px);
+}
+
+.cabecalho-conteudo {
+    display: flex;
+    min-height: 82px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.55rem;
+    letter-spacing: 0.4rem;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.menu a {
+    position: relative;
+    font-size: 0.85rem;
+    letter-spacing: 0.05rem;
+}
+
+.menu a::after {
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    margin: auto;
+    background-color: var(--terracota-claro);
+    content: "";
+    transition: width 0.25s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+.botao-menu {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--branco);
+    font-size: 1.7rem;
+    cursor: pointer;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.botao {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border: 1px solid transparent;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+}
+
+.botao-principal {
+    background-color: var(--terracota);
+    color: var(--branco);
+}
+
+.botao-principal:hover {
+    background-color: var(--terracota-claro);
+}
+
+.botao-secundario {
+    border-color: rgba(255, 253, 249, 0.55);
+    color: var(--branco);
+}
+
+.botao-secundario:hover {
+    background-color: var(--branco);
+    color: var(--petroleo-profundo);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    padding: 150px 0 90px;
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(169, 85, 63, 0.22),
+            transparent 30%
+        ),
+        var(--petroleo-profundo);
+    color: var(--branco);
+}
+
+.hero-conteudo {
+    display: grid;
+    align-items: center;
+    gap: 80px;
+    grid-template-columns: 1.35fr 0.65fr;
+}
+
+.hero-descricao {
+    margin: 32px 0;
+    color: rgba(255, 253, 249, 0.78);
+    font-size: 1.1rem;
+}
+
+.hero-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.simbolo-pallas {
+    display: grid;
+    width: min(380px, 70vw);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgba(238, 228, 213, 0.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 40px rgba(238, 228, 213, 0.03),
+        0 0 0 80px rgba(238, 228, 213, 0.02);
+}
+
+.simbolo-pallas span {
+    color: var(--terracota-claro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(7rem, 15vw, 12rem);
+}
+
+/* =========================================
+   SEÇÕES
+========================================= */
+
+.secao {
+    padding: 120px 0;
+}
+
+.secao-clara {
+    background-color: var(--creme);
+}
+
+.secao-escura {
+    background-color: var(--petroleo);
+    color: var(--branco);
+}
+
+.duas-colunas {
+    display: grid;
+    gap: 80px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.duas-colunas p + p {
+    margin-top: 24px;
+}
+
+.titulo-secao {
+    margin-bottom: 60px;
+}
+
+/* =========================================
+   SERVIÇOS
+========================================= */
+
+.grade-servicos {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card-servico {
+    min-height: 310px;
+    padding: 34px;
+    border: 1px solid rgba(238, 228, 213, 0.16);
+    background-color: rgba(255, 255, 255, 0.025);
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.card-servico:hover {
+    transform: translateY(-8px);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.numero-card {
+    display: block;
+    margin-bottom: 70px;
+    color: var(--terracota-claro);
+    font-size: 0.8rem;
+}
+
+.card-servico h3 {
+    margin-bottom: 18px;
+}
+
+.card-servico p {
+    color: rgba(255, 253, 249, 0.7);
+}
+
+/* =========================================
+   MÉTODO
+========================================= */
+
+.etapas {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.etapa {
+    border-top: 1px solid rgba(40, 37, 34, 0.25);
+    padding-top: 24px;
+}
+
+.etapa span {
+    color: var(--terracota);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.etapa h3 {
+    margin: 28px 0 14px;
+}
+
+/* =========================================
+   CHAMADA
+========================================= */
+
+.chamada {
+    padding: 140px 0;
+    background-color: var(--areia);
+    text-align: center;
+}
+
+.chamada-conteudo {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.chamada h2 {
+    max-width: 900px;
+}
+
+.chamada p:not(.destaque) {
+    margin: 28px 0 36px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+    padding: 30px 0;
+    background-color: var(--petroleo-profundo);
+    color: rgba(255, 253, 249, 0.68);
+}
+
+.rodape-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1000px) {
+    .hero-conteudo,
+    .duas-colunas {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        margin-top: 30px;
+    }
+
+    .grade-servicos,
+    .etapas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .cabecalho-conteudo {
+        min-height: 72px;
+    }
+
+    .botao-menu {
+        display: block;
+    }
+
+    .menu {
+        position: fixed;
+        top: 72px;
+        right: 0;
+        left: 0;
+        display: none;
+        min-height: calc(100vh - 72px);
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        background-color: var(--petroleo-profundo);
+    }
+
+    .menu.ativo {
+        display: flex;
+    }
+
+    .menu a {
+        font-family: var(--fonte-titulo);
+        font-size: 2rem;
+    }
+
+    .hero {
+        padding-top: 120px;
+    }
+
+    .hero-conteudo {
+        gap: 50px;
+    }
+
+    .hero-botoes {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .botao {
+        width: 100%;
+    }
+
+    .secao {
+        padding: 85px 0;
+    }
+
+    .grade-servicos,
+    .etapas {
+        grid-template-columns: 1fr;
+    }
+
+    .card-servico {
+        min-height: auto;
+    }
+
+    .numero-card {
+        margin-bottom: 45px;
+    }
+
+    .rodape-conteudo {
+        gap: 18px;
+        flex-direction: column;
+        text-align: center;
+    }
+}
